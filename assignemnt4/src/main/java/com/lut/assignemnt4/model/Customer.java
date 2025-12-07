@@ -1,4 +1,4 @@
-package com.lut.assignemnt4.model.sql;
+package com.lut.assignemnt4.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -24,8 +24,6 @@ public class Customer {
     private String email;
 
     private String phone;
-    private String address;
-
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     private List<BookOrder> bookOrders;
 

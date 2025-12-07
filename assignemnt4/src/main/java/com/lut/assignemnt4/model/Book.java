@@ -1,8 +1,7 @@
-package com.lut.assignemnt4.model.sql;
+package com.lut.assignemnt4.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import lombok.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -10,6 +9,8 @@ import java.util.UUID;
 @Entity
 @Table
 @Builder
+@Getter
+@Setter
 @AllArgsConstructor
 public class Book {
     @Id
@@ -23,9 +24,7 @@ public class Book {
     @Column(nullable = false)
     private Double price;
 
-    private Integer stock;
-
-    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems;
 
     public Book() {
